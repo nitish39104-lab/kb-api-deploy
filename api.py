@@ -26,7 +26,7 @@ def health() -> dict[str, str]:
 
 @app.post("/search")
 def search_articles(body: Question) -> list[Source]:
-    return [Source(title=t, url=u, text=x) for t, u, x in hybrid_search(body.question)]
+    return [Source(title=t, url=u, text=x[:200]) for t, u, x in hybrid_search(body.question)]
 
 
 @app.post("/query")
